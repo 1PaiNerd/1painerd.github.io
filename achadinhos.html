@@ -713,6 +713,11 @@ document.getElementById('fab').onclick=()=>{document.querySelector('.catbar').sc
     const s=h.split('-')[1]; if(s) st.sub=s;
   }
 })();
+/* busca vinda da home: achadinhos.html?q=termo */
+(function(){
+  const q0=new URLSearchParams(location.search).get('q');
+  if(q0){ st.q=q0.trim(); st.loja=''; const i=document.getElementById('q'); if(i) i.value=st.q; }
+})();
 draw();
 carregarMaisVendidos();
 </script>

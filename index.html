@@ -157,6 +157,62 @@ box-shadow:0 4px 14px rgba(145,70,255,.4)}
 margin-left:6px;animation:lb 1.6s ease-in-out infinite;vertical-align:middle}
 @keyframes lb{0%,100%{opacity:1}50%{opacity:.2}}
 @media (prefers-reduced-motion:reduce){.dotlive{animation:none}}
+
+/* ---------- busca única ---------- */
+.busca{margin:4px 0 18px}
+.campo{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bord);
+border-radius:999px;padding:4px 6px 4px 16px;box-shadow:var(--sh);
+-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+transition:box-shadow .2s ease-out,border-color .2s ease-out}
+.campo:focus-within{border-color:var(--bordHot);box-shadow:var(--shHot)}
+.campo svg{flex:none;color:var(--sub)}
+.campo input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:600 1rem 'Inter',sans-serif;padding:11px 0;outline:none}
+.campo input::placeholder{color:var(--sub);font-weight:400}
+.campo input::-webkit-search-cancel-button{display:none}
+.limpar{border:0;background:var(--ico);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;display:none}
+.limpar.on{display:block}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--bord);background:var(--card);color:var(--sub);border-radius:99px;
+padding:6px 12px;font:600 .78rem 'Inter',sans-serif;cursor:pointer;transition:transform .15s ease-out,color .15s ease-out}
+.chip:hover{color:var(--ink);transform:translateY(-1px)}.chip:active{transform:scale(.97)}
+.resultados{display:none;margin-top:10px;background:var(--card);border:1px solid var(--bord);border-radius:20px;
+box-shadow:var(--sh);padding:6px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.resultados.on{display:block;animation:abrir .18s ease-out}
+@keyframes abrir{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.res{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:14px;text-decoration:none;color:var(--ink);transition:background .15s ease-out}
+.res:hover,.res:focus-visible{background:var(--ico)}
+.res .th{width:40px;height:40px;border-radius:11px;background:var(--ico);flex:none;overflow:hidden;display:grid;place-items:center;font-size:1.2rem}
+.res .th{position:relative}.res .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.res b{display:block;font-size:.88rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.res small{display:block;color:var(--sub);font-size:.72rem;margin-top:2px}
+.tipo{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2)}
+.res.todos{justify-content:center;font-weight:700;font-size:.85rem;color:var(--acc2)}
+.vazio{padding:14px 12px;color:var(--sub);font-size:.85rem;text-align:center;line-height:1.4}
+
+/* ---------- caminhos por intenção ---------- */
+.rotulo{font:700 .72rem 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);text-align:center;margin:6px 0 10px}
+.caminhos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.cam{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);
+background:var(--card);border:1px solid var(--bord);border-radius:20px;padding:14px 14px 13px;box-shadow:var(--sh);
+overflow:hidden;transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out}
+.cam:before{content:'';position:absolute;inset:auto -30% -45% auto;width:110px;height:110px;border-radius:50%;
+background:var(--cor);opacity:.18;filter:blur(18px);transition:opacity .2s ease-out}
+.cam:hover{transform:translateY(-3px);box-shadow:var(--shHot);border-color:var(--bordHot)}
+.cam:hover:before{opacity:.32}.cam:active{transform:scale(.98)}
+.cam .ic{width:40px;height:40px;border-radius:12px;background:var(--ico);display:grid;place-items:center;overflow:hidden}
+.cam .ic img{width:100%;height:100%;object-fit:contain}
+.cam b{font:700 .95rem 'Space Grotesk',sans-serif;line-height:1.15}
+.cam small{color:var(--sub);font-size:.72rem;line-height:1.3}
+.c1{--cor:#ff8a3d}.c2{--cor:#7c5cff}.c3{--cor:#18b6d8}.c4{--cor:#ffcf33}
+.res:focus-visible,.cam:focus-visible,.chip:focus-visible,.limpar:focus-visible{outline:3px solid #3f8cff;outline-offset:2px}
+
+/* ---------- entrada do estúdio ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .entra{opacity:0;transform:translateY(12px);animation:chegar .5s ease-out forwards}
+  .entra.d1{animation-delay:.07s}.entra.d2{animation-delay:.14s}.entra.d3{animation-delay:.21s}.entra.d4{animation-delay:.28s}
+  @keyframes chegar{to{opacity:1;transform:none}}
+}
 </style>
 <meta property="og:title" content="1PaiNerd — Pai, nerd e criador de mundos">
 <meta property="og:description" content="Achadinhos garimpados com critério, jogos em família e serviços de tecnologia.">
@@ -177,7 +233,7 @@ margin-left:6px;animation:lb 1.6s ease-in-out infinite;vertical-align:middle}
     <button class="tbtn" data-t="escuro" aria-pressed="false"><span class="pt c4"></span>Escuro</button>
   </div>
 
-  <div class="perfil">
+  <div class="perfil entra">
     <div class="avwrap">
       <svg class="orbit" viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="57" fill="none" stroke="#3fd6ff" stroke-width="2" stroke-dasharray="4 12" opacity=".6">
@@ -192,7 +248,34 @@ margin-left:6px;animation:lb 1.6s ease-in-out infinite;vertical-align:middle}
     <p>Pai, nerd e criador de mundos 🎮</p>
   </div>
 
-  <nav class="links" aria-label="Links principais">
+  
+  <div class="busca entra d1" role="search">
+    <label class="campo" for="busca">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="busca" type="search" placeholder="O que você procura?" autocomplete="off" enterkeyhint="search" aria-controls="resultados">
+      <button class="limpar" id="limpar" type="button" aria-label="Limpar busca">✕</button>
+    </label>
+    <div class="chips" aria-label="Sugestões de busca">
+      <button class="chip" type="button">presente geek</button>
+      <button class="chip" type="button">pra bebê</button>
+      <button class="chip" type="button">conserto</button>
+      <button class="chip" type="button">Roblox</button>
+      <button class="chip" type="button">setup gamer</button>
+      <button class="chip" type="button">livro grátis</button>
+    </div>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </div>
+
+  <p class="rotulo entra d2">Por onde você quer começar?</p>
+  <div class="caminhos entra d2">
+    <a class="cam c1" href="achadinhos.html#selecionados-familia" data-cam="familia"><span class="ic"><img src="assets/icons/home-approved.png" alt=""></span><b>Pra família</b><small>brinquedos e jogos aprovados em casa</small></a>
+    <a class="cam c2" href="achadinhos.html#selecionados-setup" data-cam="nerd"><span class="ic"><img src="assets/icons/keyboard.png" alt=""></span><b>Pra nerd</b><small>setup, periféricos e presentes geek</small></a>
+    <a class="cam c3" href="servicos.html#conserto" data-cam="conserto"><span class="ic"><img src="assets/icons/repair.png" alt=""></span><b>Consertar meu aparelho</b><small>PC, videogame e eletrônicos no ABC</small></a>
+    <a class="cam c4" href="apoie.html" data-cam="apoiar"><span class="ic"><img src="assets/icons/gift.png" alt=""></span><b>Apoiar o Pai Nerd</b><small>Pix ou um compartilhamento</small></a>
+  </div>
+
+  <p class="rotulo entra d3">Tudo do 1PaiNerd</p>
+  <nav class="links entra d4" aria-label="Links principais">
     <a class="lb tw" hidden style="display:none" href="https://www.twitch.tv/1painerd" data-rede="twitch" target="_blank" rel="noopener"><span class="ic twic"><svg viewBox="0 0 24 24" width="21" height="21" fill="#fff" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0 1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></span><span><b>Twitch · AO VIVO <i class="dotlive" aria-hidden="true"></i></b><small>live quase todo dia — você escolhe o jogo, filme e série</small></span><span class="ar">→</span></a>
     <a class="lb" href="livro.html"><span class="ic"><img src="assets/icons/livro-peoes.svg" alt="" loading="lazy"></span><span><b>Enquanto Você Briga, Eles Lucram</b><small>meu livro · download gratuito em PDF</small></span><span class="ar">→</span></a>
     <a class="lb hot" href="achadinhos.html"><span class="ic"><img src="assets/icons/cart.png" alt="" loading="lazy"></span><span><b>Achadinhos Nerd</b><small>curadoria honesta, garimpada com critério</small></span><span class="ar">→</span></a>
@@ -260,6 +343,109 @@ margin-left:6px;animation:lb 1.6s ease-in-out infinite;vertical-align:middle}
       });
     });
   }).catch(function(){});
+})();
+</script>
+
+<script>
+/* ---------- busca única: páginas + achadinhos + vídeos ---------- */
+(function(){
+  var FIXOS=[
+    {t:'Achadinhos Nerd',d:'curadoria de presentes, setup e coisas pra família',u:'achadinhos.html',k:'achadinho produto comprar loja oferta presente brinquedo',tp:'página',e:'🛒'},
+    {t:'Radar de Preços',d:'veja se o preço está bom antes de comprar',u:'precos.html',k:'preco barato promocao historico desconto black friday',tp:'página',e:'📉'},
+    {t:'Torre de Potinhos Fisher-Price',d:'testada em casa com o bebê',u:'torre-potinhos.html',k:'bebe neném brinquedo fisher price potinhos empilhar',tp:'página',e:'🌈'},
+    {t:'Enquanto Você Briga, Eles Lucram',d:'meu livro · PDF grátis',u:'livro.html',k:'livro gratis pdf ler leitura politica',tp:'livro',e:'📘'},
+    {t:'Site profissional',d:'com prévia grátis antes de fechar',u:'servicos.html',k:'site pagina web loja negocio empresa servico',tp:'serviço',e:'🌐'},
+    {t:'App ou sistema',d:'aplicativo sob medida',u:'servicos.html',k:'app aplicativo sistema programa servico',tp:'serviço',e:'📱'},
+    {t:'PC gamer e conserto',d:'montagem, upgrade e conserto no ABC',u:'servicos.html#conserto',k:'conserto consertar arrumar pc computador notebook videogame console eletronico celular manutencao upgrade montagem gamer maua abc',tp:'serviço',e:'🔧'},
+    {t:'Nossos jogos no Roblox',d:'BirdTower, KORDEX-7 e mais',u:'jogos.html',k:'jogo jogos roblox birdtower kordex drakkareth cordas infinito lume game',tp:'jogos',e:'🎮'},
+    {t:'Meus Canais',d:'Papai Tube, Cordas do Infinito e Sofia Tube',u:'canais.html',k:'canal canais youtube video videos papai tube sofia cordas infinito',tp:'vídeos',e:'▶️'},
+    {t:'Apoie o Pai Nerd',d:'Pix de qualquer valor ou um compartilhamento',u:'apoie.html',k:'apoiar apoio pix doar doacao ajudar contribuir',tp:'apoio',e:'💛'},
+    {t:'Marcas e parcerias',d:'contato1painerd@gmail.com',u:'apoie.html',k:'marca parceria publicidade patrocinio contato email publi',tp:'contato',e:'🤝'},
+    {t:'Instagram @1painerd',d:'a comunidade de 88 mil pais nerds',u:'https://www.instagram.com/1painerd',k:'instagram insta reels redes',tp:'rede',e:'📸'},
+    {t:'TikTok @1painerd',d:'Relatórios Terrestres e cortes',u:'https://www.tiktok.com/@1painerd',k:'tiktok cortes redes',tp:'rede',e:'🎵'},
+    {t:'Twitch · lives',d:'live quase todo dia',u:'https://www.twitch.tv/1painerd',k:'twitch live ao vivo stream',tp:'rede',e:'🟣'}
+  ];
+  var STOP={pra:1,para:1,de:1,do:1,da:1,o:1,a:1,os:1,as:1,um:1,uma:1,e:1,com:1,no:1,na:1,quero:1,meu:1,minha:1};
+  var SIN={bebe:'bebe nenem meses',presente:'presente presentes gift',geek:'geek',gamer:'gamer',setup:'setup mesa periferico',crianca:'crianca filho filha anos'};
+  var ROT={presentes:'presente geek nerd',setup:'setup gamer pc periferico mesa',familia:'familia bebe crianca casa'};
+  var itens=FIXOS.slice(), carregou=false;
+  var norm=function(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  function carregar(){
+    if(carregou) return; carregou=true;
+    fetch('achadinhos.html').then(function(r){return r.text()}).then(function(h){
+      var m=h.match(/const P = (\[.*?\]);\n/); if(!m) return;
+      JSON.parse(m[1]).forEach(function(p){
+        itens.push({t:p.nome,d:(p.faixa||'')+(p.praquem?' · '+p.praquem:''),u:'achadinhos.html?q='+encodeURIComponent(p.nome),
+          k:[p.porque,p.praquem,p.cat,p.sub,ROT[p.cat]||''].join(' '),tp:'achadinho',img:p.img,e:p.emoji||'🛒'});
+      });
+      if(campo.value.trim()) buscar();
+    }).catch(function(){});
+    fetch('videos.json').then(function(r){return r.json()}).then(function(v){
+      (v.canais||[]).forEach(function(c){
+        (c.videos||[]).slice(0,12).forEach(function(x){
+          itens.push({t:x.t,d:c.nome,u:'https://www.youtube.com/watch?v='+x.id,k:c.nome+' video',tp:'vídeo',
+            img:'https://i.ytimg.com/vi/'+x.id+'/default.jpg',e:'▶️'});
+        });
+      });
+      if(campo.value.trim()) buscar();
+    }).catch(function(){});
+  }
+
+  var campo=document.getElementById('busca'), caixa=document.getElementById('resultados'), limpar=document.getElementById('limpar');
+  function palavras(q){
+    return norm(q).split(/\s+/).filter(function(w){return w&&!STOP[w]});
+  }
+  function buscar(){
+    var q=campo.value.trim(); limpar.classList.toggle('on',!!q);
+    if(!q){caixa.classList.remove('on');caixa.innerHTML='';return}
+    var ws=palavras(q); if(!ws.length){caixa.classList.remove('on');return}
+    var docs=itens.map(function(it){return {it:it,titulo:norm(it.t),tudo:norm(it.t+' '+it.d+' '+it.k+' '+it.tp)}});
+    function tem(d,w){return (SIN[w]||w).split(' ').some(function(a){return d.tudo.indexOf(a)>-1})}
+    var peso={}; ws.forEach(function(w){ var df=docs.filter(function(d){return tem(d,w)}).length; peso[w]=Math.log(1+docs.length/(1+df)); });
+    var res=docs.map(function(d){
+      var it=d.it, s=0, todas=true;
+      ws.forEach(function(w){
+        if(tem(d,w)){ s+=peso[w]; if(d.titulo.indexOf(w)>-1) s+=peso[w]*.8; } else todas=false;
+      });
+      if(todas) s+=3;
+      return {it:it,s:s};
+    }).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
+    if(res.length){ var top=res[0].s; res=res.filter(function(x){return x.s>=top*.45}); }
+    res=res.slice(0,7);
+    var h='';
+    if(!res.length){
+      h='<p class="vazio">Não achei nada com “'+esc(q)+'”.<br>Tenta “presente”, “conserto”, “Roblox” ou “bebê”.</p>';
+    }else{
+      res.forEach(function(x){
+        var it=x.it, ext=/^https?:/.test(it.u);
+        h+='<a class="res" href="'+esc(it.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+
+           '<span class="th">'+esc(it.e||'•')+(it.img?'<img src="'+esc(it.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>'+
+           '<span><span class="tipo">'+esc(it.tp)+'</span><b>'+esc(it.t)+'</b><small>'+esc(it.d)+'</small></span></a>';
+      });
+    }
+    h+='<a class="res todos" href="achadinhos.html?q='+encodeURIComponent(q)+'">Procurar “'+esc(q)+'” nos Achadinhos →</a>';
+    caixa.innerHTML=h; caixa.classList.add('on');
+  }
+  var timer;
+  campo.addEventListener('focus',carregar);
+  campo.addEventListener('input',function(){carregar();clearTimeout(timer);timer=setTimeout(buscar,120)});
+  campo.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var a=caixa.querySelector('.res');if(a){a.click();}}
+    if(e.key==='Escape'){campo.value='';buscar();}
+  });
+  limpar.addEventListener('click',function(){campo.value='';buscar();campo.focus()});
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){carregar();campo.value=c.textContent;buscar();
+      if(window.gtag) gtag('event','chip_busca',{termo:c.textContent});});
+  });
+  caixa.addEventListener('click',function(e){
+    var a=e.target.closest('.res'); if(a&&window.gtag) gtag('event','resultado_busca',{termo:campo.value,destino:a.href});
+  });
+  document.querySelectorAll('.cam').forEach(function(a){
+    a.addEventListener('click',function(){ if(window.gtag) gtag('event','caminho',{caminho:a.dataset.cam}); });
+  });
 })();
 </script>
 </body>
